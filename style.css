@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+}
+
+.page_header {
+    height: 60px;
+    background-color: #D60927;
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 20px;
+    align-items: center;
+}
+
+.logo_container {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo_container img {
+    height: 40px;
+    width: 40px;
+}
+
+.logo_container span {
+    color: white;
+    font-weight: bolder;
+    font-size: 24px;
+}
+
+.search_container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 450px;
+    height: 48px;
+    padding: 0 8px 0 16px;
+    background-color: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 50px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search_container:focus-within {
+    border-color: #D60927;
+    box-shadow: 0 0 0 3px rgba(214, 9, 39, 0.10);
+}
+
+.search_container input {
+    height: 100%;
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 15px;
+    color: #333;
+}
+
+.button_container {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    width: 100%;
+}
+
+.random_button {
+    height: 44px;
+    padding: 0 22px;
+    background-color: white;
+    color: #D60927;
+    border: 1px solid #D60927;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.random_button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.random_button:focus-visible {
+    outline: 3px solid rgba(214, 9, 39, 0.3);
+    outline-offset: 3px;
+}
+
+.random_button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.page_main {
+    width: 100%;
+    min-height: calc(100vh - 68px);
+    padding: 40px 5%;
+    background-color: #F7F7F7;
+}
+
+.pokemon_section h1 {
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: 900;
+    color: #252525;
+}
+
+.pokemon_list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 24px;
+}
+
+.pokemon_card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background-color: #FFFFFF;
+    border: 1px solid #EAEAEA;
+    border-radius: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pokemon_card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.pokemon_card img {
+    width: 100%;
+    max-width: 150px;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+.pokemon_number {
+    margin-top: 12px;
+    color: #999999;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pokemon_section h1 {
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: 900;
+    color: #252525;
+    text-align: center;
+}
+
+.pokemon_card h2 {
+    margin-top: 4px;
+    color: #333333;
+    font-size: 19px;
+    font-weight: 800;
+    text-transform: capitalize;
+    
+}
+
+#scrollObserver {
+    height: 20px;
+}
+
+#loadingMessage {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    color: #999;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .page_main {
+        padding: 25px 4%;
+    }
+
+    .pokemon_list {
+        grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+        gap: 14px;
+    }
+
+    .pokemon_card {
+        padding: 14px;
+    }
+
+    .pokemon_card img {
+        max-width: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pokemon_list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .logo_container span {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo_container {
+        width: auto;
+        flex-shrink: 0;
+    }
+
+    .logo_container span {
+        display: none;
+    }
+
+    .search_container {
+        max-width: none;
+        flex: 1;
+        min-width: 0;
+        margin: 0 12px;
+    }
+
+    .button_container {
+        width: auto;
+        flex-shrink: 0;
+    }
+
+    .random_button {
+        padding: 0 14px;
+    }
+}

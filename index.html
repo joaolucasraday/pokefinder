@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokeFinder</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="assets/pokeIcon.svg">
+</head>
+<body>
+    <header class="page_header">
+
+        <div class="logo_container">
+            <img src="assets/pokeLogo.png" alt="PokeFinder Logo">
+            <span>PokeFinder</span>
+        </div>
+
+        <div class="search_container">
+            <input type="text" id="searchInput" placeholder="Pesquisar por Pokemon">
+        </div>
+
+        <div class="button_container">
+            <button class="random_button" type="button">Aleatório</button>
+        </div>
+
+    </header>
+
+    <main class="page_main">
+        <section class="pokemon_section">
+            <h1>Pokédex</h1>
+
+            <div class="pokemon_list" id="pokemonList"></div>
+
+            <p id="loadingMessage">Carregando Pokémon...</p>
+            <div id="scrollObserver"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
